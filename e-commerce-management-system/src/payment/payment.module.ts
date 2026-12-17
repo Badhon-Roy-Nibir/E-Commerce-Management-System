@@ -4,9 +4,10 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Payment } from './entities/payment.entity.js';
 import { PaymentController } from './payment.controller.js';
 import { PaymentService } from './payment.service.js';
+import { Bills } from '../bills/entities/bills.entity.js';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Payment])],
+  imports: [TypeOrmModule.forFeature([Payment, Bills])],
   controllers: [PaymentController],
   providers: [PaymentService],
   exports: [PaymentService],

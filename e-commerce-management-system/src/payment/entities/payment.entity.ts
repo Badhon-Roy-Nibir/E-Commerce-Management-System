@@ -7,6 +7,7 @@ import {
   DeleteDateColumn,
   ManyToOne,
   JoinColumn,
+  OneToOne,
 } from 'typeorm';
 import { Bills } from '../../bills/entities/bills.entity.js';
 import type { Relation } from 'typeorm';
@@ -29,26 +30,30 @@ export class Payment {
     nullable: true })
     providerReference: string;
 
-  @Column({ 
-    type: 'timestamp', 
-    nullable: true })
-    paidDate?: Date;
+  @Column({
+    type: 'varchar',
+    length: 20,
+    default: 'Pending',
+  })
+  status: string;
 
-  // @ManyToOne(() => Bills,(bill) => bill.payment,
-  //       {
-  //           nullable: false,
-  //           onDelete: 'CASCADE'
-  //       }
-  //   )
-    // @JoinColumn({
-    //     name: 'billId'
-    // })
-    // bill: Relation<Bills>;
-    @Column()
-    billId: number
 
-  @CreateDateColumn()
-   createdDate: Date;
+  @Column({ type: 'timestamp', nullable: true })
+  paidDate: Date | null;
+
+  
+
+  @OneToOne(() => Bills, (bill) => bill.payment, {
+    nullable: false,
+    onDelete: 'CASCADE'
+  })
+  @JoinColumn({ name: 'billId' })
+  bill: Relation<Bills>;
+
+  @CreateDateColumn({
+    name: "paidAt"
+  })
+  createdDate: Date;
 
   @UpdateDateColumn()
    updatedDate: Date;
