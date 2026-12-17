@@ -46,7 +46,7 @@ export class OrdersController {
     }
 
     @Roles("Customer")
-   @Delete(':id')
+    @Delete(':id')
     async deleteOrder(@Param('id', ParseIntPipe) id: number): Promise<Object | string> {
       return await this.ordersService.deleteOrder(id);
     }

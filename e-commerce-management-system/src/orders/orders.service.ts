@@ -6,6 +6,8 @@ import { Products } from '../products/entities/products.entity.js';
 import { CreateOrderDto } from './dtos/create-order.dto.js';
 import { Orders } from './entities/order.entity.js';
 import { PartialUpdateOrderdto } from './dtos/partial-update-order.dto.js';
+import { BillsService } from '../bills/bills.service.js';
+import { CreateBillsDto } from '../bills/dtos/create-bills.dto.js';
 
 @Injectable()
 export class OrdersService {
@@ -13,6 +15,7 @@ export class OrdersService {
     constructor(@InjectRepository(Orders) private readonly ordersRepo: Repository<Orders>,
                 @InjectRepository(OrderItems) private readonly orderItemsRepo: Repository<OrderItems>,
                 @InjectRepository(Products)private readonly productsRepo: Repository<Products>,
+                private readonly billService: BillsService
         ) {}
     
 async createOrder(order: CreateOrderDto): Promise< Object> {
@@ -47,7 +50,9 @@ async createOrder(order: CreateOrderDto): Promise< Object> {
     const shippingFee = Number(order.shippingFee);
     const discount = Number(order.discount);
 
-    const total = subTotal + shippingFee - discount;
+    const discountAmount = subTotal * (discount / 100);
+
+    const total = subTotal + shippingFee - discountAmount;
 
     const or = this.ordersRepo.create({
         shippingFee: shippingFee,
@@ -81,10 +86,21 @@ async createOrder(order: CreateOrderDto): Promise< Object> {
             }
         }
     });
+    const bill = await this.billService.createBill({
+        orderId: savedOrder.orderId,
+        subtotal: subTotal,
+        discount: discount,
+        shippingFee: shippingFee,
+        tax: 0,
+        paymentMethod: "Cash on Delivery",
+        paymentStatus: "Pending",
+        transactionId: "PENDING"
+    });
 
     return {
         message: "Order created successfully",
-        data: result!
+        data: result,
+        bill: bill
     };
 
     }catch{
@@ -230,7 +246,9 @@ async PartiallyupdateOrder(id: number,order: PartialUpdateOrderdto): Promise<Obj
             const shippingFee = order.shippingFee !== undefined ? Number(order.shippingFee) : Number(or.shippingFee);
             const discount = order.discount !== undefined ? Number(order.discount) : Number(or.discount);
 
-            const total = subTotal + shippingFee - discount;
+            const discountAmount = subTotal * (discount / 100);
+
+            const total = subTotal + shippingFee - discountAmount;
 
             const updateData = {
                 ...(order.shippingFee !== undefined && {shippingFee: shippingFee}),

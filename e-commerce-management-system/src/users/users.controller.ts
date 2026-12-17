@@ -8,9 +8,9 @@ import { Roles } from '../auth/roles/roles/roles.decorator.js';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Users } from './entities/users.entity.js';
 
-@ApiTags('Users')
-@ApiBearerAuth()
-@UseGuards(JwtGuard, RolesGuard)
+// @ApiTags('Users')
+// @ApiBearerAuth()
+// @UseGuards(JwtGuard, RolesGuard)
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
@@ -23,7 +23,7 @@ export class UsersController {
     return this.usersService.createUser(user);
   }
 
-  @Roles("Admin", "Manager")
+  // @Roles("Admin", "Manager")
   @Get('Get-users')
   getAllUsers(): Promise<object>{
     return this.usersService.getAllUsers();

@@ -19,12 +19,13 @@ export class PaymentService {
   async createPayment(payment: CreatePaymentDto) {
     try {
       const Newpayment = this.paymentRepo.create(payment);
-     await this.paymentRepo.save(Newpayment);
+      await this.paymentRepo.save(Newpayment);
 
       return {
         message: 'Payment created successfully',
       };
-    } catch {
+    } catch(error) {
+      console.log(error)
       throw new BadRequestException('Payment failed to create');
     }
   }

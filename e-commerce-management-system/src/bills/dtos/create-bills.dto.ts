@@ -61,12 +61,12 @@ export class CreateBillsDto{
     @IsEmpty({
         message: "Total is Automatically calculated."
     })
-    total: number;
+    total?: number;
 
     @IsOptional()
     @Type(() => Date)
     @IsDate()
-    paidAt: Date;
+    paidAt?: Date;
 
 
     @IsNumber()

@@ -25,7 +25,7 @@ export class Payment {
     provider: string;
 
   @Column({ 
-    unique: true, 
+    // unique: true, 
     nullable: true })
     providerReference: string;
 
@@ -34,16 +34,18 @@ export class Payment {
     nullable: true })
     paidDate?: Date;
 
-  @ManyToOne(() => Bills,(bill) => bill.payment,
-        {
-            nullable: false,
-            onDelete: 'CASCADE'
-        }
-    )
-    @JoinColumn({
-        name: 'billId'
-    })
-    bill: Relation<Bills>;
+  // @ManyToOne(() => Bills,(bill) => bill.payment,
+  //       {
+  //           nullable: false,
+  //           onDelete: 'CASCADE'
+  //       }
+  //   )
+    // @JoinColumn({
+    //     name: 'billId'
+    // })
+    // bill: Relation<Bills>;
+    @Column()
+    billId: number
 
   @CreateDateColumn()
    createdDate: Date;

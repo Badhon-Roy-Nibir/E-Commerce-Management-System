@@ -6,7 +6,8 @@ import {
     IsPositive,
     ValidateNested,
     Min,
-    ArrayNotEmpty
+    ArrayNotEmpty,
+    Max
 } from "class-validator";
 
 import { Type } from "class-transformer";
@@ -23,7 +24,11 @@ export class CreateOrderDto {
     shippingFee: number;
 
     @IsNumber()
+    @IsNotEmpty({
+            message: "Dicount mustbe (1-100)%"
+        })
     @Min(0)
+    @Max(100)
     @Type(() => Number)
     discount: number;
 

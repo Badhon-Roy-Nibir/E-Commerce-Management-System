@@ -76,8 +76,8 @@ export class Bills{
     })
     order: Relation<Orders>
 
-    @OneToMany(()=>Payment, (payment)=>payment.bill)
-    payment: Relation<Payment[]>
+    // @OneToMany(()=>Payment, (payment)=>payment.bill)
+    // payment: Relation<Payment[]>
 
 
     

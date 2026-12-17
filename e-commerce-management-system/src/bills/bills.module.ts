@@ -8,5 +8,6 @@ import { Bills } from './entities/bills.entity.js';
   imports: [TypeOrmModule.forFeature([Bills])],
   controllers: [BillsController],
   providers: [BillsService],
+  exports: [BillsService]
 })
 export class BillsModule {}

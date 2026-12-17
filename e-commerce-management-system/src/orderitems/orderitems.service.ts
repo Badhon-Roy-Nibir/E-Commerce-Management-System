@@ -6,6 +6,7 @@ import { Products } from '../products/entities/products.entity.js';
 import { CreateOrderItemDto } from './dtos/create-orderitem.dto.js';
 import { Orders } from '../orders/entities/order.entity.js';
 import { PartialOrderItemDto } from './dtos/partial-update-orderitem.dto.js';
+import { error } from 'console';
 
 @Injectable()
 export class OrderitemsService {
@@ -34,7 +35,7 @@ export class OrderitemsService {
             quantity: item.quantity,
             unitPrice: Number(product.price),
             lineTotal: lineTotal,
-            product: product
+            product: product,
         });
 
         const savedItem = await this.orderItemsRepo.save(orderItem);
@@ -51,7 +52,8 @@ export class OrderitemsService {
             }
         };
 
-    } catch {
+    } catch(error) {
+        console.log(error);
         throw new BadRequestException('Order item failed to create');
     }
 }
@@ -127,7 +129,7 @@ async partiallyupdateOrderItem(id: number,item: PartialOrderItemDto): Promise<Ob
                 orderItemId: id
             },
             relations: {
-                order: true,
+                // order: true,
                 product: true
             },
         });

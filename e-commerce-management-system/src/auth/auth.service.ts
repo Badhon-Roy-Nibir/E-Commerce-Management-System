@@ -46,8 +46,7 @@ export class AuthService {
                 return `User with email ${login.email} not found`;
             }
 
-        }catch(error){
-            console.log(error)
+        }catch{
             throw new BadRequestException("Login failed!");
         }
 
