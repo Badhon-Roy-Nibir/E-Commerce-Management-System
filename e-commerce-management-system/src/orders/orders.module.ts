@@ -5,12 +5,13 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { OrderItems } from '../orderitems/entities/orderitems.entity.js';
 import { Orders } from './entities/order.entity.js';
 import { Products } from '../products/entities/products.entity.js';
+import { BillsModule } from '../bills/bills.module.js';
 
 
 
 @Module({
 
-  imports:[TypeOrmModule.forFeature([Orders,OrderItems, Products])],
+  imports:[TypeOrmModule.forFeature([Orders,OrderItems, Products]), BillsModule],
   controllers: [OrdersController],
   providers: [OrdersService],
 })

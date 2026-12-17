@@ -16,11 +16,11 @@ export class OrderitemsController {
   constructor(private readonly orderitemsService: OrderitemsService) {}
 
 
-  @Roles("Customer")
-  @Post()  
-  async createOrderItem(@Body() item: CreateOrderItemDto): Promise<Object> {
-        return await this.orderitemsService.createOrderItem(item);
-    }
+  // @Roles("Admin")
+  // @Post()  
+  // async createOrderItem(@Body() item: CreateOrderItemDto): Promise<Object> {
+  //       return await this.orderitemsService.createOrderItem(item);
+  //   }
 
   @Roles("Customer", "Admin", "Manager")
   @Get()
@@ -35,13 +35,13 @@ export class OrderitemsController {
     return await this.orderitemsService.getOrderItemById(id);
   }
 
-   @Roles("Customer")
-   @Patch(':id')
-   async updateOrderItem(@Param('id', ParseIntPipe) id: number,
-                         @Body() item: PartialOrderItemDto): Promise<Object | string> {
+  //  @Roles("Customer")
+  //  @Patch(':id')
+  //  async updateOrderItem(@Param('id', ParseIntPipe) id: number,
+  //                        @Body() item: PartialOrderItemDto): Promise<Object | string> {
 
-        return await this.orderitemsService.partiallyupdateOrderItem(id, item);
-    }
+  //       return await this.orderitemsService.partiallyupdateOrderItem(id, item);
+  //   }
    
 
 }

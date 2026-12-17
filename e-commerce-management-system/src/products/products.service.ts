@@ -5,6 +5,8 @@ import { Like, Repository } from 'typeorm';
 import { CreateProductDto } from './dtos/create-product.dto.js';
 import { PartialUpdateProductdto } from './dtos/partial-update-product.dto.js';
 import { UpdateProductDto } from './dtos/update-product.dto.js';
+import { error } from 'console';
+import { ProductCatagory } from '../product-category/entities/product-category.entity.js';
 
 @Injectable()
 export class ProductsService {
@@ -101,6 +103,7 @@ export class ProductsService {
     try {
         const pro = await this.productsRepo.findOne({where:{ productId: id }});
         if (pro) {
+    
             const res = (await this.productsRepo.update(id, product)).affected;
 
             if (res != null && res > 0) {
@@ -123,6 +126,7 @@ export class ProductsService {
                     data: updatedProduct!
                 };
             } else {
+                console.log(error);
                 return `Product with ID ${id} failed to be updated`;
             }
         } else {

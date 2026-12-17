@@ -4,7 +4,7 @@ import { PassportStrategy } from "@nestjs/passport";
 import { ExtractJwt, Strategy } from "passport-jwt";
 
 @Injectable()
-export class JwtStrategy extends PassportStrategy(Strategy, 'jwt'){
+export class JwtStrategy extends PassportStrategy(Strategy, 'jwt'){ 
     constructor(private readonly configService: ConfigService){
         const key = configService.get<string>("JWT_SECRET");
         if(!key){

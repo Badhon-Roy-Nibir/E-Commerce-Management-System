@@ -1,33 +1,23 @@
 import {
-  IsNumber,
-  IsPositive,
   IsString,
   IsNotEmpty,
   IsOptional,
   IsInt,
   Min,
-  IsDateString,
+  MaxLength,
 } from 'class-validator';
 
 import { Type } from 'class-transformer';
 
 export class CreatePaymentDto {
-  @Type(() => Number)
-  @IsNumber()
-  @IsPositive()
-  amount: number;
-
   @IsString()
   @IsNotEmpty()
+  @MaxLength(50)
   provider: string;
- 
-  @IsOptional()
-  @IsString()
-  providerReference: string;
 
   @IsOptional()
- @IsDateString()
- paidDate?: Date;
+  @IsString()
+  providerReference?: string;
 
   @Type(() => Number)
   @IsInt()

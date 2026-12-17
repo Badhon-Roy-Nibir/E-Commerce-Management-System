@@ -8,7 +8,7 @@ import { Roles } from '../auth/roles/roles/roles.decorator.js';
 
 
 
-@ApiTags('cats')
+@ApiTags('carts')
 @ApiBearerAuth()
 @UseGuards(JwtGuard, RolesGuard)
 @Controller('carts')
