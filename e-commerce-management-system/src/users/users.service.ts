@@ -37,7 +37,7 @@ export class UsersService {
             });
             if(email){
                 return {
-                    message: `${user.email} already exisits with anothwer user`
+                    message: `${user.email} already exisits with another user`
                 }
             }
 

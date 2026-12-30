@@ -1,7 +1,8 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post, UseGuards, Req } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { RegisterUserDto } from './dtos/register-user.dto.js';
 import { LoginUserDto } from './dtos/login.dto.js';
+import { JwtGuard } from './jwtGuard.guard.js';
 
 @Controller('auth')
 export class AuthController {
@@ -16,6 +17,15 @@ export class AuthController {
   login(@Body() user: LoginUserDto){
     return this.authService.loginUser(user);
   }
+
+  @Get("me")
+  @UseGuards(JwtGuard)
+  validateMe(@Req() req: any){
+    return req.user;
+
+
+  }
+  
 
 
 }
