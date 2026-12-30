@@ -58,6 +58,7 @@ export class ProductsController {
     },
   }),
 )
+
 async createProduct(
   @Body() product: CreateProductDto,
   @UploadedFile() image?: Express.Multer.File,
