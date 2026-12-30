@@ -17,10 +17,7 @@ export class AuthService {
 
     async registerUser(registerUser: RegisterUserDto): Promise<object>{
         try{
-            const createUser: CreateUserDto = {
-                ...registerUser
-            }
-            return this.usersService.createUser(createUser);
+            return this.usersService.createUser(registerUser);
         }catch{
             throw new BadRequestException("Registration failed!");
         }

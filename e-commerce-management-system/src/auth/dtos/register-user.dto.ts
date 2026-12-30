@@ -23,18 +23,9 @@ export class RegisterUserDto{
     @Matches(
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
         {
-            message: 'password should contain one special char, one number, one uppercase and one lowecase letter and minimum 8 char log.',
+            message: 'password should contain one special charecter, one number, one uppercase and one lowecase letter and minimum 8 char log.',
         },
     )
     password: string; 
         
-    
-    @IsNotEmpty()
-    isActive: boolean;
-        
-    @IsNotEmpty({
-         message: "Role ID cannot be empty"
-    })
-    @IsNumber()
-    roleId: number;
 }
