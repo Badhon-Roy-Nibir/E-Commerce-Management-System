@@ -11,20 +11,28 @@ import { ProductCatagory } from '../product-category/entities/product-category.e
 @Injectable()
 export class ProductsService {
     constructor(@InjectRepository(Products) private readonly productsRepo: Repository<Products>){}
+    
+    
+    async createProduct(product: CreateProductDto, imageUrl?: string,): Promise<Object> {
+    try {
+        const pro = this.productsRepo.create({
+            ...product,
+            imageUrl,
+        });
 
-    async createProduct(product: CreateProductDto): Promise<Object>{
-        try{
-            const pro = this.productsRepo.create(product);
-            const saveProduct = await this.productsRepo.save(pro);
-            return{
-                message: 'Product Created successfully',
-                data: saveProduct
-            }
+        const saveProduct = await this.productsRepo.save(pro);
 
-        }catch{
-            throw new BadRequestException('Product failed to create');
-        }
+        return {
+            message: 'Product Created successfully',
+            data: saveProduct,
+        };
+
+    } catch (error) {
+        throw new BadRequestException(
+            'Product failed to create',
+        );
     }
+}
 
      async findAllProducts():Promise<Object>{
         try{
@@ -34,6 +42,7 @@ export class ProductsService {
                     name:true,
                     price:true,
                     stockQuantity:true,
+                    imageUrl: true
                 },
                 relations: {
                     productCategory: true,

@@ -17,7 +17,9 @@ export class Products{
     name:string;
 
     @Column({
-        type:'decimal',precision:10,scale:2
+        type:'decimal',
+        precision:10,
+        scale:2
     })
     price:number;
 
@@ -26,6 +28,13 @@ export class Products{
     })
 
     stockQuantity:number;
+
+    @Column({
+        type: 'varchar',
+        length: 500,
+        nullable: true,
+    })
+    imageUrl: string;
 
 
 
