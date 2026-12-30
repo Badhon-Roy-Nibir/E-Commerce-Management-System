@@ -19,10 +19,10 @@ export class UsersService {
 
     async createUser(user: CreateUserDto): Promise<object>{
         try{
-            
+            const CUSTOMER_ROLE_ID = 3;
             const role = await this.roleRepo.findOne({
                 where: {
-                    roleId: user.roleId,
+                    roleId: CUSTOMER_ROLE_ID,
                 }
             });
             if(!role){
@@ -47,7 +47,7 @@ export class UsersService {
                 name: user.name,
                 email: user.email,
                 password: user.password,
-                isActive: user.isActive,
+                isActive: true,
                 role: role
             });
             if(newUser){

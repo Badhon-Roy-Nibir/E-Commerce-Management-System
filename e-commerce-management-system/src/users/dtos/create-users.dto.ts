@@ -31,12 +31,4 @@ export class CreateUserDto{
         password: string; 
     
 
-        @IsOptional()
-        isActive: boolean;
-    
-        @IsNotEmpty({
-            message: "Role ID cannot be empty"
-        })
-        @IsNumber()
-        roleId: number;
 }
