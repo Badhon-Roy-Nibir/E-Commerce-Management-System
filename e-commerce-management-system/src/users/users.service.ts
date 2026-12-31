@@ -74,51 +74,49 @@ export class UsersService {
 
     }
 
-    async getAllUsers(): Promise<object>{
-        try{
-            const user = await this.userRepo.find({
-                select:{
-                    userId: true,
-                    name: true,
-                    email: true,
-                    isActive: true,
-                    role: {
-                        name: true
-                    },
-                    address: {
-                        city: true,
-                        country: true,
-                        line1: true,
-                        phone: true,
-                        isDefault: true
-                    }
+    
+async getAllUsers(): Promise<object> {
+  try {
+    const users = await this.userRepo.find({
+      select: {
+        userId: true,
+        name: true,
+        email: true,
+        isActive: true,
+        role: {
+          name: true,
+        },
+        address: {
+          city: true,
+          country: true,
+          line1: true,
+          phone: true,
+          isDefault: true,
+        },
+      },
+      relations: {
+        role: true,
+        address: true,
+      },
+    });
 
-                },
-                relations:{
-                    role: true,
-                    address: true
-                }
-            });
-            if(user){
-                return {
-                    message: 'All Users',
-                    data: user.map(user=>({
-                        userId: user.userId,
-                        name: user.name,
-                        iaActive: user.isActive,
-                        roleName: user.role?.name,
-                        address: user.address,
-                    }))
-                }
-            }else{
-                return{
-                    message: "No users found!"
-                }
-            }
-        }catch{
-            throw new BadRequestException("No users!");
-        }
-    }
+    return {
+      message: "All Users",
+      data: users.map((user) => ({
+        userId: user.userId,
+        name: user.name,
+        email: user.email,
+        isActive: user.isActive,
+        roleName: user.role?.name || "Customer",
+        address: user.address,
+      })),
+    };
+  } catch (error) {
+    console.error("Failed to retrieve users:", error);
+    throw new BadRequestException("Failed to retrieve users!");
+  }
+}
+
     async getUserById(id: number): Promise<Users | string>{
         try{
             const user = await this.userRepo.findOne({

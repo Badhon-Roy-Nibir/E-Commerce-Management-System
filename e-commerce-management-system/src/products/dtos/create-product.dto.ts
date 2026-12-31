@@ -25,6 +25,12 @@ export class CreateProductDto{
     categoryId:number;
 
    
+    @IsOptional()
+    @IsString()
+    @MaxLength(500)
+    imageUrl?: string;
+
+   
 
 
 }

@@ -10,7 +10,8 @@ import { ProductCatagory } from '../product-category/entities/product-category.e
 
 @Injectable()
 export class ProductsService {
-    constructor(@InjectRepository(Products) private readonly productsRepo: Repository<Products>){}
+    constructor(@InjectRepository(Products) private readonly productsRepo: Repository<Products>,
+                @InjectRepository(ProductCatagory) private readonly categoryRepo: Repository<ProductCatagory>){}
     
     
     async createProduct(product: CreateProductDto, imageUrl?: string,): Promise<Object> {
@@ -110,41 +111,41 @@ export class ProductsService {
 
     async updateProduct(id: number,product:PartialUpdateProductdto): Promise<Object | string> {
     try {
-        const pro = await this.productsRepo.findOne({where:{ productId: id }});
-        if (pro) {
-    
-            const res = (await this.productsRepo.update(id, product)).affected;
+        const existingProduct = await this.productsRepo.findOne({where:{ productId: id }});
+        if (existingProduct) {
 
-            if (res != null && res > 0) {
-                const updatedProduct = await this.productsRepo.findOne({
-                    where: { 
-                        productId: id 
-                    },select:{
-                        productId:true,
-                        name:true,
-                        price:true,
-                        stockQuantity:true,
+            const { categoryId, imageUrl, ...updateData } = product;
 
-                    },
-                    relations: {
-                        productCategory: true,
-                    }
+            // Update normal product fields
+            Object.assign(existingProduct, updateData);
+
+            if (categoryId !== undefined) {
+                const category = await this.categoryRepo.findOne({
+                    where: { categoryId },
                 });
-                return {
-                    message: `Product with ID ${id} updated successfully`,
-                    data: updatedProduct!
-                };
-            } else {
-                console.log(error);
-                return `Product with ID ${id} failed to be updated`;
+                if (!category) {
+                    throw new BadRequestException(
+                        `Category with ID ${categoryId} not found`,
+                    );
+                }
+                existingProduct.productCategory = category;
             }
-        } else {
+            if (imageUrl !== undefined) {
+                existingProduct.imageUrl = imageUrl;
+            }
+            const updatedProduct = await this.productsRepo.save(existingProduct);
+            return {
+                message: `Product with ID ${id} updated successfully`,
+                data: updatedProduct,
+            };
+            }else {
             return `Product with ID ${id} not found`;
         }
-
-    } catch {
+        } catch {
         throw new BadRequestException(`Product with ID ${id} failed to update`);
     }
+
+    
 }
 
 async replaceProduct(id: number,product: UpdateProductDto): Promise<Object | string> {
